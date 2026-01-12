@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaxiGas - Pedidos De Gas A Domicilio</title>
+    <link rel="stylesheet" href="css/prueba.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/gif" href="img/kusikusi_move2.gif">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger fs-4" href="index.html">
+                🔥 MAXIGAS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item me-3" id="carritoNav" style="display: none;">
+                        <a class="nav-link position-relative" href="#" onclick="verCarrito(); return false;">
+                            <i class="bi bi-cart3 fs-4"></i>
+                            <span id="carritoCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="perfilNav" style="display: none;">
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle fs-4 me-2"></i>
+                                <span id="nombreUsuarioNav"></span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="verPerfil(); return false;"><i class="bi bi-person"></i> Mi Perfil</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="verHistorial(); return false;"><i class="bi bi-clock-history"></i> Mis Pedidos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="cerrarSesion(); return false;"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item" id="loginBtns">
+                        <button class="btn btn-outline-danger me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar Sesión</button>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#registerModal">Registrarse</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Vista Principal -->
+        <div id="vistaInicio">
+            <section class="bg-primary text-white text-center py-5">
+                <div class="container">
+                    <h1 class="display-4 fw-bold mb-3">Gas a Domicilio en Chile</h1>
+                    <p class="lead">Pide tu cilindro de gas y recíbelo en tu hogar de forma rápida y segura</p>
+                </div>
+            </section>
+
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="text-center mb-5 text-danger fw-bold">Nuestros Productos</h2>
+                    <div class="row g-4" id="productosContainer">
+                        <!-- Productos se cargan aquí -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Vista Perfil -->
+        <div id="vistaPerfil" style="display: none;" class="container my-5">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow">
+                        <div class="card-body text-center">
+                            <img id="fotoPerfil" src="https://via.placeholder.com/150" class="rounded-circle mb-3" width="150" height="150" alt="Foto perfil">
+                            <input type="file" id="inputFoto" accept="image/*" class="form-control form-control-sm mb-3" onchange="cambiarFoto()">
+                            <h5 id="nombrePerfil" class="mb-1"></h5>
+                            <p class="text-muted small" id="emailPerfil"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="card shadow">
+                        <div class="card-header bg-danger text-white">
+                            <h4 class="mb-0">Información Personal</h4>
+                        </div>
+                        <div class="card-body">
+                            <form id="formActualizarPerfil">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nombre</label>
+                                        <input type="text" class="form-control" id="perfilNombre">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Apellidos</label>
+                                        <input type="text" class="form-control" id="perfilApellidos">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">RUT</label>
+                                        <input type="text" class="form-control" id="perfilRut" disabled>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Teléfono</label>
+                                        <input type="tel" class="form-control" id="perfilTelefono">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Dirección</label>
+                                        <input type="text" class="form-control" id="perfilDireccion">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Comuna</label>
+                                        <input type="text" class="form-control" id="perfilComuna">
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <button type="submit" class="btn btn-danger me-2">Actualizar Datos</button>
+                                    <button type="button" class="btn btn-secondary" onclick="volverInicio()">Volver</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista Historial -->
+        <div id="vistaHistorial" style="display: none;" class="container my-5">
+            <h2 class="text-danger mb-4"><i class="bi bi-clock-history"></i> Mis Pedidos</h2>
+            <button class="btn btn-secondary mb-4" onclick="volverInicio()"><i class="bi bi-arrow-left"></i> Volver</button>
+            <div id="historialContainer"></div>
+        </div>
+
+        <!-- Vista Carrito -->
+        <div id="vistaCarrito" style="display: none;" class="container my-5">
+            <h2 class="text-danger mb-4"><i class="bi bi-cart3"></i> Carrito de Compras</h2>
+            <button class="btn btn-secondary mb-4" onclick="volverInicio()"><i class="bi bi-arrow-left"></i> Volver</button>
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div id="carritoItems"></div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card shadow sticky-top" style="top: 90px;">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0">Resumen de Compra</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span id="subtotal" class="fw-bold">$0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Envío:</span>
+                                <span class="fw-bold">$2.990</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fs-5 fw-bold">
+                                <span>Total:</span>
+                                <span id="total" class="text-danger">$2.990</span>
+                            </div>
+                            <button class="btn btn-danger w-100 mt-3" onclick="procederAlPago()">
+                                <i class="bi bi-credit-card"></i> Proceder al Pago
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="whatsapp-btn" onclick="contactSupport()">
+            💬 SOPORTE TÉCNICO
+        </button>
+    </main>
+
+    <!-- Modal Login -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="login-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">Ingresar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Registro -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Crear Cuenta</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre *</label>
+                                <input type="text" class="form-control" id="nombre" required>
+                                <div class="invalid-feedback">Por favor ingrese su nombre</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Apellidos *</label>
+                                <input type="text" class="form-control" id="apellidos" required>
+                                <div class="invalid-feedback">Por favor ingrese sus apellidos</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">RUT *</label>
+                                <input type="text" class="form-control" id="rut" placeholder="12.345.678-9" required>
+                                <div class="invalid-feedback">RUT inválido</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Fecha de Nacimiento *</label>
+                                <input type="date" class="form-control" id="fecha-nacimiento" required>
+                                <div class="invalid-feedback">Debes ser mayor de 18 años</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Correo Electrónico *</label>
+                                <input type="email" class="form-control" id="email" required>
+                                <div class="invalid-feedback">Email inválido</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Contraseña *</label>
+                                <input type="password" class="form-control" id="password" placeholder="Mínimo 8 caracteres" required>
+                                <div class="invalid-feedback">Mínimo 8 caracteres, mayúscula, minúscula y número</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 mt-3">Registrarse</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pedido -->
+    <div class="modal fade" id="pedidoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Confirmar Pedido</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="pedidoForm">
+                        <div class="mb-3">
+                            <label class="form-label">Dirección de Entrega *</label>
+                            <input type="text" class="form-control" id="direccion" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comuna *</label>
+                            <input type="text" class="form-control" id="comuna" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Teléfono de Contacto *</label>
+                            <input type="tel" class="form-control" id="telefono" placeholder="+56 9 1234 5678" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Método de Pago *</label>
+                            <select class="form-select" id="metodoPago" required>
+                                <option value="">Seleccione...</option>
+                                <option value="efectivo">Efectivo al recibir</option>
+                                <option value="transferencia">Transferencia</option>
+                                <option value="tarjeta">Tarjeta</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">Confirmar Pedido</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning">MAXIGAS</h5>
+                    <p>Tu proveedor de confianza de gas a domicilio en Chile</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning">Contacto</h5>
+                    <p class="mb-1">📞 600 600 1234</p>
+                    <p class="mb-1">✉️ contacto@maxigas.cl</p>
+                    <p>📍 Santiago, Chile</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-warning">Síguenos</h5>
+                    <a href="#" class="text-white me-3 fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white me-3 fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/validations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
